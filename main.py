@@ -39,3 +39,33 @@ def save_words(words: dict, filename: str = 'words.txt') -> None:
         for word, translation in words.items():
             f.write(f"{word}, {translation}\n")
     print(f"Было сохранено {len(words)} слов в файл {filename}.")
+
+
+
+
+def show_all_words(words: dict) -> None:
+    """
+    Выводит все пары «слово - перевод» одной строкой через '; '.
+
+    :param words: словарь {слово: перевод}
+    """
+    output = '; '.join(f"{word} - {translation}" for word, translation in words.items())
+    print(output)
+
+
+def add_words(words: dict) -> None:
+    """
+    Интерактивно добавляет новые пары «слово — перевод» в словарь.
+    Для завершения нужно ввести СТОП.
+
+    :param words: словарь {слово: перевод}, изменяется по месту
+    """
+    print("Чтобы закончить, введите СТОП")
+    while True:
+        word = input("Введите слово: ").strip()
+        if word.lower() == 'стоп':
+            break
+        translation = input("Введите перевод: ").strip()
+        if translation.lower() == 'стоп':
+            break
+        words[word] = translation
