@@ -69,3 +69,41 @@ def add_words(words: dict) -> None:
         if translation.lower() == 'стоп':
             break
         words[word] = translation
+
+
+
+def ask_and_check(word: str, correct: str) -> tuple:
+    """
+    Спрашивает перевод слова и проверяет его.
+
+    :param word: слово для перевода
+    :param correct: правильный перевод
+    :return: (флаг выхода, флаг правильности, время ответа)
+    """
+    print(f"Ваше слово: {word}")
+    start = time.time()
+    answer = input("Ваш перевод: ").strip()
+    end = time.time()
+
+    if answer.lower() == 'стоп':
+        return True, False, 0.0
+
+    answer_time = end - start
+    is_correct = answer.lower() == correct.strip().lower()
+    return False, is_correct, answer_time
+
+
+def print_statistics(score: int, total_time: float) -> None:
+    """
+    Выводит итоговую статистику игры.
+
+    :param score: количество правильных ответов
+    :param total_time: общее время игры в секундах
+    """
+    if score > 0:
+        avg_time = round(total_time / score, 2)
+        avg_str = f"{avg_time:.2f} сек."
+    else:
+        avg_str = "—"
+    print(f"Ваш итоговый счёт: {score}")
+    print(f"Время игры: {total_time:.2f} секунд (среднее время: {avg_str})")
