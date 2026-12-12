@@ -41,8 +41,6 @@ def save_words(words: dict, filename: str = 'words.txt') -> None:
     print(f"Было сохранено {len(words)} слов в файл {filename}.")
 
 
-
-
 def show_all_words(words: dict) -> None:
     """
     Выводит все пары «слово - перевод» одной строкой через '; '.
@@ -69,7 +67,6 @@ def add_words(words: dict) -> None:
         if translation.lower() == 'стоп':
             break
         words[word] = translation
-
 
 
 def ask_and_check(word: str, correct: str) -> tuple:
@@ -107,3 +104,109 @@ def print_statistics(score: int, total_time: float) -> None:
         avg_str = "—"
     print(f"Ваш итоговый счёт: {score}")
     print(f"Время игры: {total_time:.2f} секунд (среднее время: {avg_str})")
+
+
+def start_game(words: dict) -> None:
+    """
+    Запускает обычный игровой режим: пользователь переводит случайные слова.
+
+    :param words: словарь {слово: перевод}
+    """
+    if not words:
+        print("Словарь пуст. Нечего тренировать.")
+        return
+
+    print("Чтобы закончить, введите СТОП")
+    score = 0
+    total_time = 0.0
+    word_list = list(words.items())
+
+    while True:
+        word, correct = random.choice(word_list)
+        should_exit, is_correct, answer_time = ask_and_check(word, correct)
+
+        if should_exit:
+            break
+
+        total_time += answer_time
+
+        if is_correct:
+            score += 1
+            print(f"Верно! Время на ответ: {answer_time:.2f} секунд")
+        else:
+            print(f"Неправильно, правильный ответ: {correct} "
+                  f"(Время на ответ: {answer_time:.2f} секунд)")
+
+    print("Спасибо за игру!")
+    print_statistics(score, total_time)
+
+
+def train_until_mistake(words: dict) -> None:
+    """
+    Запускает режим «до первой ошибки».
+
+    :param words: словарь {слово: перевод}
+    """
+    print("Режим: игра до первой ошибки! Чтобы выйти вручную, введите СТОП")
+    if not words:
+        print("Словарь пуст. Нечего тренировать.")
+        return
+
+    score = 0
+    total_time = 0.0
+    word_list = list(words.items())
+
+    while True:
+        word, correct = random.choice(word_list)
+        should_exit, is_correct, answer_time = ask_and_check(word, correct)
+
+        if should_exit:
+            print("Выход из режима по запросу пользователя.")
+            break
+
+        total_time += answer_time
+
+        if is_correct:
+            score += 1
+            print(f"Верно! Всего очков: {score} (ответ за {answer_time:.2f} секунд)")
+        else:
+            print(f"Ошибка! Неверно. Правильный ответ: {correct}")
+            break
+
+    print_statistics(score, total_time)
+
+
+def main() -> None:
+    """
+    Главное меню программы. Загружает словарь и запускает основной цикл.
+    """
+    words = load_words()
+    print(f"Было загружено {len(words)} слов из файла words.txt")
+
+    while True:
+        print("\nМеню:")
+        print("    1. Начать игру")
+        print("    2. Добавить слова")
+        print("    3. Тренировка до первой ошибки")
+        print("    4. Вывод всех слов")
+        print("    5. Выход")
+
+        choice = input("Пункт меню: ").strip()
+
+        if choice == '1':
+            start_game(words)
+        elif choice == '2':
+            add_words(words)
+        elif choice == '3':
+            train_until_mistake(words)
+        elif choice == '4':
+            show_all_words(words)
+        elif choice == '5':
+            save_words(words)
+            sys.exit(0)
+        else:
+            print("Неизвестный пункт меню. Попробуйте снова.")
+
+
+if __name__ == '__main__':
+    main()
