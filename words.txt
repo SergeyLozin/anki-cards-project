@@ -1,0 +1,9 @@
+яблоко,apple
+кот,cat
+собака,dog
+дом,house
+птица,bird
+школа,school
+стол,table
+стул,chair
+окно,window
