@@ -1,3 +1,5 @@
+"""Консольное приложение для изучения иностранных слов по принципу Anki."""
+
 import random
 import sys
 import time
@@ -19,7 +21,8 @@ def load_words(filename: str = 'words.txt') -> dict:
                     continue
                 parts = line.split(',', 1)
                 if len(parts) == 2:
-                    word, translation = parts[0].strip(), parts[1].strip()
+                    word = parts[0].strip()
+                    translation = parts[1].strip()
                     if word and translation:
                         words[word] = translation
     except FileNotFoundError:
@@ -47,13 +50,14 @@ def show_all_words(words: dict) -> None:
 
     :param words: словарь {слово: перевод}
     """
-    output = '; '.join(f"{word} - {translation}" for word, translation in words.items())
-    print(output)
+    pairs = [f"{word} - {translation}" for word, translation in words.items()]
+    print('; '.join(pairs))
 
 
 def add_words(words: dict) -> None:
     """
     Интерактивно добавляет новые пары «слово — перевод» в словарь.
+
     Для завершения нужно ввести СТОП.
 
     :param words: словарь {слово: перевод}, изменяется по месту
@@ -103,7 +107,8 @@ def print_statistics(score: int, total_time: float) -> None:
     else:
         avg_str = "—"
     print(f"Ваш итоговый счёт: {score}")
-    print(f"Время игры: {total_time:.2f} секунд (среднее время: {avg_str})")
+    print(f"Время игры: {total_time:.2f} секунд "
+          f"(среднее время: {avg_str})")
 
 
 def start_game(words: dict) -> None:
@@ -168,7 +173,8 @@ def train_until_mistake(words: dict) -> None:
 
         if is_correct:
             score += 1
-            print(f"Верно! Всего очков: {score} (ответ за {answer_time:.2f} секунд)")
+            print(f"Верно! Всего очков: {score} "
+                  f"(ответ за {answer_time:.2f} секунд)")
         else:
             print(f"Ошибка! Неверно. Правильный ответ: {correct}")
             break
@@ -177,9 +183,7 @@ def train_until_mistake(words: dict) -> None:
 
 
 def main() -> None:
-    """
-    Главное меню программы. Загружает словарь и запускает основной цикл.
-    """
+    """Главное меню программы. Загружает словарь и запускает цикл."""
     words = load_words()
     print(f"Было загружено {len(words)} слов из файла words.txt")
 
@@ -209,6 +213,4 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    main()# lint fix
-
-
+    main()
